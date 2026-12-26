@@ -1,0 +1,19 @@
+# 비밀 값
+.env
+.env.*
+!.env.example
+
+# Java
+build/
+target/
+.gradle/
+*.class
+*.log
+
+# React
+node_modules/
+dist/
+
+# 기타
+.DS_Store
+Thumbs.db

@@ -1,0 +1,22 @@
+# 로컬 개발용 PostgreSQL. 실행: docker compose up -d
+services:
+  db:
+    image: postgres:17
+    container_name: bf-db
+    environment:
+      POSTGRES_DB: ${DB_NAME:-batchfactory}
+      POSTGRES_USER: ${DB_USER:-bf}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD를 .env에 적어주세요}
+    ports:
+      - "5432:5432"
+    volumes:
+      - bf-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-bf} -d ${DB_NAME:-batchfactory}"]
+      interval: 5s
+      retries: 10
+
+  # 4주차: AI가 낸 수정 SQL을 검증할 복제 DB는 그때 여기에 추가해요.
+
+volumes:
+  bf-db-data:
